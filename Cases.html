@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="da">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rosenfeldt | Cases</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- Header -->
+
+    <header class="top-bjælke">
+
+        <a href="index.html" class="logo-link">
+
+            <img src="Logo.png" alt="Rosenfeldt logo">
+
+        </a>
+
+
+        <nav class="hovedmenu" id="hovedMenu">
+
+            <a href="index.html#erhverv">ERHVERV</a>
+
+            <a href="index.html#galleri">GALLERI</a>
+
+            <a href="cases.html">CASES</a>
+
+            <a href="index.html#skolefoto">SKOLER</a>
+
+            <a href="index.html#om-os">OM OS</a>
+
+            <a href="index.html#kontakt" class="menu-kontakt-knap">
+                KONTAKT
+            </a>
+
+        </nav>
+
+
+        <button class="mobilmenu-knap" id="mobilmenuKnap"
+        aria-label="Åbn menu" aria-expanded="false">
+
+            <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+    </header>
+
+
+
+    <!-- Indhold -->
+
+    <main class="cases-side">
+
+
+        <!-- Intro -->
+
+        <section class="cases-intro">
+
+            <p class="cases-eyebrow">
+                CASES
+            </p>
+
+            <h1>
+                Udvalgte cases
+            </h1>
+
+            <p>
+                Vi laver ALT. Vi har aldrig sagt nej til en opgave.
+                Og med 26 år i branchen er det derfor vi stadig er her.
+                Sammen med jer finder vi den bedste løsning til prisen.
+            </p>
+
+        </section>
+
+
+
+        <!-- BODENHOFF -->
+
+        <section class="case-section">
+
+
+            <div class="case-heading">
+
+                <p class="case-type">
+                    FOTO
+                </p>
+
+                <h2>
+                    Bodenhoff
+                </h2>
+
+                <p class="case-description">
+                    Produkt- og stemningsfoto skabt til kommerciel
+                    formidling, kampagner og sociale medier.
+                </p>
+
+            </div>
+
+
+            <!-- Stort billede -->
+
+            <img src="Bodenhoff 1.jpg"
+            alt="Bodenhoff brød og morgenmad"
+            class="case-image bodenhoff-main">
+
+
+            <!-- To mindre billeder -->
+
+            <div class="case-image-pair">
+
+                <img src="Bodenhoff 2.jpg"
+                alt="Bodenhoff drikkevarer">
+
+                <img src="Bodenhoff 3.jpg"
+                alt="Bodenhoff sandwich">
+
+            </div>
+
+        </section>
+
+
+
+        <!-- MATCH PADEL video -->
+
+        <section class="case-section padel-section">
+
+
+            <div class="case-heading">
+
+                <p class="case-type">
+                    FILM
+                </p>
+
+                <h2>
+                    Match padel
+                </h2>
+
+                <p class="case-description">
+                    Stemning, bevægelse og energi fanget på film
+                    til kommerciel formidling og profilering.
+                </p>
+
+            </div>
+
+
+            <div class="padel-image-wrap">
+
+                <video class="case-image padel-image"
+                       autoplay
+                       muted
+                       loop
+                       playsinline
+                       controls>
+
+                    <source src="Match_Padel_Studio_1.mov" type="video/mp4">
+
+                    Din browser understøtter ikke video.
+
+                </video>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- Footer -->
+
+    <footer class="bund-sektion" id="kontakt">
+
+
+        <div class="bund-kolonne">
+
+            <h3>Kontakt</h3>
+
+            <a href="tel:+4539408039">
+                tlf. +45 39408039
+            </a>
+
+            <a href="mailto:rosenfeldt@rosenfeldt.nu">
+                mail: rosenfeldt@rosenfeldt.nu
+            </a>
+
+        </div>
+
+
+
+        <div class="bund-kolonne">
+
+            <h3>Links</h3>
+
+            <a href="#">
+                Privatlivspolitik
+            </a>
+
+            <a href="#">
+                Booking
+            </a>
+
+        </div>
+
+
+
+        <div class="bund-kolonne">
+
+            <h3>Åbningstider</h3>
+
+            <p>Man-tors kl. 9.00-17.00</p>
+
+            <p>Fredag kl. 8.00-15.00</p>
+
+        </div>
+
+
+
+        <div class="bund-kolonne">
+
+            <h3>Telefontider</h3>
+
+            <p>Man-tors kl. 10.00-16.00</p>
+
+            <p>Fredag kl. 9.00-15.00</p>
+
+        </div>
+
+
+    </footer>
+
+
+
+    <!-- Mobilmenu (JAVASCRIPT) -->
+
+    <script>
+
+        const mobilmenuKnap =
+            document.getElementById("mobilmenuKnap");
+
+        const hovedMenu =
+            document.getElementById("hovedMenu");
+
+
+        mobilmenuKnap.addEventListener("click", function () {
+
+            hovedMenu.classList.toggle("active");
+
+            const erÅben =
+                hovedMenu.classList.contains("active");
+
+            mobilmenuKnap.setAttribute(
+                "aria-expanded",
+                erÅben
+            );
+
+            mobilmenuKnap.innerHTML = erÅben
+                ? '<i class="fa-solid fa-xmark"></i>'
+                : '<i class="fa-solid fa-bars"></i>';
+
+        });
+
+
+        // Luk menuen når man klikker på et link
+
+        const menuLinks =
+            hovedMenu.querySelectorAll("a");
+
+
+        menuLinks.forEach(function (link) {
+
+            link.addEventListener("click", function () {
+
+                hovedMenu.classList.remove("active");
+
+                mobilmenuKnap.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+                mobilmenuKnap.innerHTML =
+                    '<i class="fa-solid fa-bars"></i>';
+
+            });
+
+        });
+
+    </script>
+
+
+</body>
+</html>
+
+
