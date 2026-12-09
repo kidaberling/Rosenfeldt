@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="da">
 
@@ -16,31 +15,23 @@
 
 </head>
 
-
 <body>
 
+    <a href="#hovedindhold" class="skip-link">Gå til hovedindhold</a>
 
     <!-- Header -->
-
     <header class="top-bjælke">
 
         <a href="index.html" class="logo-link">
-
             <img src="Logo.png" alt="Rosenfeldt logo">
-
         </a>
 
+        <nav class="hovedmenu" id="hovedMenu" aria-label="Hovedmenu">
 
-        <nav class="hovedmenu" id="hovedMenu">
-
-            <a href="index.html#erhverv">ERHVERV</a>
-
+            <a href="erhverv.html">ERHVERV</a>
             <a href="index.html#galleri">GALLERI</a>
-
-            <a href="cases.html">CASES</a>
-
+            <a href="cases.html" aria-current="page">CASES</a>
             <a href="index.html#skolefoto">SKOLER</a>
-
             <a href="index.html#om-os">OM OS</a>
 
             <a href="index.html#kontakt" class="menu-kontakt-knap">
@@ -49,32 +40,26 @@
 
         </nav>
 
-
         <button class="mobilmenu-knap" id="mobilmenuKnap"
-        aria-label="Åbn menu" aria-expanded="false">
+        type="button" aria-label="Åbn menu" aria-expanded="false" aria-controls="hovedMenu">
 
-            <i class="fa-solid fa-bars"></i>
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
 
         </button>
 
     </header>
 
-
-
     <!-- Indhold -->
-
-    <main class="cases-side">
-
+    <main class="cases-side" id="hovedindhold" tabindex="-1">
 
         <!-- Intro -->
-
-        <section class="cases-intro">
+        <section class="cases-intro" aria-labelledby="cases-h1">
 
             <p class="cases-eyebrow">
                 CASES
             </p>
 
-            <h1>
+            <h1 id="cases-h1">
                 Udvalgte cases
             </h1>
 
@@ -86,12 +71,8 @@
 
         </section>
 
-
-
-        <!-- BODENHOFF -->
-
-        <section class="case-section">
-
+        <!-- Bodenhoff -->
+        <section class="case-section" aria-labelledby="bodenhoff-h2">
 
             <div class="case-heading">
 
@@ -99,7 +80,7 @@
                     FOTO
                 </p>
 
-                <h2>
+                <h2 id="bodenhoff-h2">
                     Bodenhoff
                 </h2>
 
@@ -110,34 +91,26 @@
 
             </div>
 
-
             <!-- Stort billede -->
-
             <img src="Bodenhoff 1.jpg"
-            alt="Bodenhoff brød og morgenmad"
+            alt="Bodenhoff brød og morgenmad anrettet på bord"
             class="case-image bodenhoff-main">
 
-
-            <!-- To mindre billeder -->
-
+            <!-- To mindre billeder-->
             <div class="case-image-pair">
 
                 <img src="Bodenhoff 2.jpg"
-                alt="Bodenhoff drikkevarer">
+                alt="Bodenhoff kolde drikkevarer med flødeskum">
 
                 <img src="Bodenhoff 3.jpg"
-                alt="Bodenhoff sandwich">
+                alt="Bodenhoff sandwich på tallerken">
 
             </div>
 
         </section>
 
-
-
         <!-- MATCH PADEL video -->
-
-        <section class="case-section padel-section">
-
+        <section class="case-section padel-section" aria-labelledby="padel-h2">
 
             <div class="case-heading">
 
@@ -145,7 +118,7 @@
                     FILM
                 </p>
 
-                <h2>
+                <h2 id="padel-h2">
                     Match padel
                 </h2>
 
@@ -156,11 +129,10 @@
 
             </div>
 
-
             <div class="padel-image-wrap">
 
                 <video class="case-image padel-image"
-                       autoplay
+                       aria-label="Film fra Match padel Studio Kbh"
                        muted
                        loop
                        playsinline
@@ -176,15 +148,10 @@
 
         </section>
 
-
     </main>
 
-
-
-    <!-- Footer -->
-
+    <!-- Bund / Footer -->
     <footer class="bund-sektion" id="kontakt">
-
 
         <div class="bund-kolonne">
 
@@ -200,8 +167,6 @@
 
         </div>
 
-
-
         <div class="bund-kolonne">
 
             <h3>Links</h3>
@@ -216,8 +181,6 @@
 
         </div>
 
-
-
         <div class="bund-kolonne">
 
             <h3>Åbningstider</h3>
@@ -227,8 +190,6 @@
             <p>Fredag kl. 8.00-15.00</p>
 
         </div>
-
-
 
         <div class="bund-kolonne">
 
@@ -240,69 +201,55 @@
 
         </div>
 
-
     </footer>
 
-
-
     <!-- Mobilmenu (JAVASCRIPT) -->
-
     <script>
 
-        const mobilmenuKnap =
-            document.getElementById("mobilmenuKnap");
+        const mobilmenuKnap = document.getElementById("mobilmenuKnap");
+        const hovedMenu = document.getElementById("hovedMenu");
 
-        const hovedMenu =
-            document.getElementById("hovedMenu");
-
+        function lukMenu() {
+            hovedMenu.classList.remove("active");
+            mobilmenuKnap.setAttribute("aria-expanded", "false");
+            mobilmenuKnap.setAttribute("aria-label", "Åbn menu");
+            mobilmenuKnap.innerHTML = '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+        }
 
         mobilmenuKnap.addEventListener("click", function () {
 
             hovedMenu.classList.toggle("active");
 
-            const erÅben =
-                hovedMenu.classList.contains("active");
+            const erÅben = hovedMenu.classList.contains("active");
 
-            mobilmenuKnap.setAttribute(
-                "aria-expanded",
-                erÅben
-            );
+            mobilmenuKnap.setAttribute("aria-expanded", erÅben);
+            mobilmenuKnap.setAttribute("aria-label", erÅben ? "Luk menu" : "Åbn menu");
 
             mobilmenuKnap.innerHTML = erÅben
-                ? '<i class="fa-solid fa-xmark"></i>'
-                : '<i class="fa-solid fa-bars"></i>';
+                ? '<i class="fa-solid fa-xmark" aria-hidden="true"></i>'
+                : '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
 
         });
 
-
-        // Luk menuen når man klikker på et link
-
-        const menuLinks =
-            hovedMenu.querySelectorAll("a");
-
+        const menuLinks = hovedMenu.querySelectorAll("a");
 
         menuLinks.forEach(function (link) {
 
             link.addEventListener("click", function () {
-
-                hovedMenu.classList.remove("active");
-
-                mobilmenuKnap.setAttribute(
-                    "aria-expanded",
-                    "false"
-                );
-
-                mobilmenuKnap.innerHTML =
-                    '<i class="fa-solid fa-bars"></i>';
-
+                lukMenu();
             });
 
         });
 
-    </script>
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape" && hovedMenu.classList.contains("active")) {
+                lukMenu();
+                mobilmenuKnap.focus();
+            }
+        });
 
+    </script>
 
 </body>
 </html>
-
 
