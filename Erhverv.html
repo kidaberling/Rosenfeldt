@@ -17,16 +17,18 @@
 
 <body>
 
-    <!-- HEADER -->
+    <a href="#hovedindhold" class="skip-link">Gå til hovedindhold</a>
+
+    <!-- Header -->
     <header class="top-bjælke">
 
         <a href="index.html" class="logo-link">
             <img src="Logo.png" alt="Rosenfeldt logo">
         </a>
 
-        <nav class="hovedmenu" id="hovedMenu">
+        <nav class="hovedmenu" id="hovedMenu" aria-label="Hovedmenu">
 
-            <a href="erhverv.html">ERHVERV</a>
+            <a href="erhverv.html" aria-current="page">ERHVERV</a>
             <a href="index.html#galleri">GALLERI</a>
             <a href="cases.html">CASES</a>
             <a href="index.html#skolefoto">SKOLER</a>
@@ -39,20 +41,19 @@
         </nav>
 
         <button class="mobilmenu-knap" id="mobilmenuKnap"
-        aria-label="Åbn menu" aria-expanded="false">
+        type="button" aria-label="Åbn menu" aria-expanded="false" aria-controls="hovedMenu">
 
-            <i class="fa-solid fa-bars"></i>
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
 
         </button>
 
     </header>
 
+    <!-- Indhold -->
+    <main class="erhverv-side" id="hovedindhold" tabindex="-1">
 
-    <!-- INDHOLD -->
-    <main class="erhverv-side">
-
-        <!-- TOP INTRO -->
-        <section class="erhverv-hero">
+        <!-- Top -->
+        <section class="erhverv-hero" aria-labelledby="erhverv-h1">
 
             <div class="erhverv-hero-tekst">
 
@@ -60,7 +61,7 @@
                     ERHVERV
                 </p>
 
-                <h1>
+                <h1 id="erhverv-h1">
                     Billeder og film<br>
                     til virksomheder
                 </h1>
@@ -73,19 +74,18 @@
 
             </div>
 
-            <img src="Erhverv 1.jpg"
-            alt="Billeder og film til virksomheder"
+            <img src="Erhverv.jpg"
+            alt="To mænd i samtale ved erhvervsfotografering"
             class="erhverv-hero-billede">
 
         </section>
 
-
-        <!-- PORTRÆTTER -->
-        <section class="erhverv-blok" id="portraetter">
+        <!-- Portrætter -->
+        <section class="erhverv-blok" id="portraetter" aria-labelledby="portraetter-h2">
 
             <div class="erhverv-blok-tekst">
 
-                <h2>
+                <h2 id="portraetter-h2">
                     Portrætter
                 </h2>
 
@@ -112,18 +112,17 @@
             </div>
 
             <img src="Erhverv 2.jpg"
-            alt="Erhvervsportræt"
+            alt="Erhvervsportræt af mand i jakke"
             class="erhverv-blok-billede">
 
         </section>
 
-
-        <!-- REKLAME -->
-        <section class="erhverv-blok" id="reklame">
+        <!-- Reklame -->
+        <section class="erhverv-blok" id="reklame" aria-labelledby="reklame-h2">
 
             <div class="erhverv-blok-tekst">
 
-                <h2>
+                <h2 id="reklame-h2">
                     Reklame
                 </h2>
 
@@ -148,18 +147,17 @@
             </div>
 
             <img src="Erhverv 3.jpg"
-            alt="Reklamefotografering"
+            alt="Reklameportræt med guldsmykker"
             class="erhverv-blok-billede">
 
         </section>
 
-
-        <!-- FILM -->
-        <section class="erhverv-film-blok" id="film">
+        <!-- Film -->
+        <section class="erhverv-film-blok" id="film" aria-labelledby="film-h2">
 
             <div class="erhverv-film-top">
 
-                <h2>
+                <h2 id="film-h2">
                     Film
                 </h2>
 
@@ -174,7 +172,7 @@
             <div class="erhverv-video-wrap">
 
                 <video class="erhverv-video"
-                       autoplay
+                       aria-label="Film fra Match padel Studio Kbh"
                        muted
                        loop
                        playsinline
@@ -204,8 +202,7 @@
 
     </main>
 
-
-    <!-- BUND / FOOTER -->
+    <!-- Bund / Footer -->
     <footer class="bund-sektion" id="kontakt">
 
         <div class="bund-kolonne">
@@ -258,12 +255,18 @@
 
     </footer>
 
-
-    <!-- MOBILMENU (JAVASCRIPT) -->
+    <!-- Mobilmenu (JAVASCRIPT) -->
     <script>
 
         const mobilmenuKnap = document.getElementById("mobilmenuKnap");
         const hovedMenu = document.getElementById("hovedMenu");
+
+        function lukMenu() {
+            hovedMenu.classList.remove("active");
+            mobilmenuKnap.setAttribute("aria-expanded", "false");
+            mobilmenuKnap.setAttribute("aria-label", "Åbn menu");
+            mobilmenuKnap.innerHTML = '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+        }
 
         mobilmenuKnap.addEventListener("click", function () {
 
@@ -272,10 +275,11 @@
             const erÅben = hovedMenu.classList.contains("active");
 
             mobilmenuKnap.setAttribute("aria-expanded", erÅben);
+            mobilmenuKnap.setAttribute("aria-label", erÅben ? "Luk menu" : "Åbn menu");
 
             mobilmenuKnap.innerHTML = erÅben
-                ? '<i class="fa-solid fa-xmark"></i>'
-                : '<i class="fa-solid fa-bars"></i>';
+                ? '<i class="fa-solid fa-xmark" aria-hidden="true"></i>'
+                : '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
 
         });
 
@@ -284,16 +288,16 @@
         menuLinks.forEach(function (link) {
 
             link.addEventListener("click", function () {
-
-                hovedMenu.classList.remove("active");
-
-                mobilmenuKnap.setAttribute("aria-expanded", "false");
-
-                mobilmenuKnap.innerHTML =
-                    '<i class="fa-solid fa-bars"></i>';
-
+                lukMenu();
             });
 
+        });
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape" && hovedMenu.classList.contains("active")) {
+                lukMenu();
+                mobilmenuKnap.focus();
+            }
         });
 
     </script>
