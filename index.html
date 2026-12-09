@@ -17,14 +17,16 @@
 
 <body>
 
-    <!-- TOPMENU / HEADER -->
+    <a href="#hovedindhold" class="skip-link">Gå til hovedindhold</a>
+
+    <!-- Topmenu / Header -->
     <header class="top-bjælke">
 
-        <a href="index.html" class="logo-link">
+        <a href="index.html" class="logo-link" aria-current="page">
             <img src="Logo.png" alt="Rosenfeldt logo">
         </a>
 
-        <nav class="hovedmenu" id="hovedMenu">
+        <nav class="hovedmenu" id="hovedMenu" aria-label="Hovedmenu">
 
             <a href="erhverv.html">ERHVERV</a>
             <a href="#galleri">GALLERI</a>
@@ -40,198 +42,188 @@
         </nav>
 
         <button class="mobilmenu-knap" id="mobilmenuKnap"
-        aria-label="Åbn menu" aria-expanded="false">
+        type="button" aria-label="Åbn menu" aria-expanded="false" aria-controls="hovedMenu">
 
-            <i class="fa-solid fa-bars"></i>
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
 
         </button>
 
     </header>
 
+    <main id="hovedindhold" tabindex="-1">
 
+        <!-- Forside banner (HERO) -->
+        <section class="forside-banner" aria-labelledby="hero-overskrift">
 
-    <!-- Forside banner (HERO) -->
-    <section class="forside-banner">
+            <div class="forside-tekst">
 
-        <div class="forside-tekst">
+                <h1 id="hero-overskrift">
+                    Erhverv, Film &<br>
+                    Skolefoto
+                </h1>
 
-            <h1>
-                Erhverv, Film &<br>
-                Skolefoto
-            </h1>
+                <p>
+                    Erfaren fotografisk rådgivning og produktion til
+                    virksomheder, skoler og familier.
+                </p>
 
-            <p>
-                Erfaren fotografisk rådgivning og produktion til
-                virksomheder, skoler og familier.
-            </p>
+                <div class="knap-række">
 
-            <div class="knap-række">
+                    <a href="#galleri" class="knap knap-mørk">
+                        Se Galleri
+                    </a>
 
-                <a href="#galleri" class="knap knap-mørk">
-                    Se Galleri
-                </a>
+                    <a href="#kontakt" class="knap knap-kant">
+                        Kontakt os
+                    </a>
 
-                <a href="#kontakt" class="knap knap-kant">
-                    Kontakt os
+                </div>
+
+            </div>
+
+            <img src="Forside.jpg"
+            alt="Rosenfeldt fotograf på arbejde"
+            class="forside-billede">
+
+        </section>
+
+        <!-- Målgruppe kort (ERHVERV OG SKOLEFOTO) -->
+        <section class="målgruppe-oversigt" aria-label="Målgrupper">
+
+            <!-- ERHVERV -->
+            <div class="målgruppe-kort" id="erhverv">
+
+                <p class="lille-overskrift">
+                    FOR VIRKSOMHEDER
+                </p>
+
+                <h2>
+                    Erhverv
+                </h2>
+
+                <p class="kort-beskrivelse">
+                    Om det er erhvervsportrætter, film eller
+                    reklamefoto - vi løser det for jer.
+                </p>
+
+                <a href="cases.html" class="tekst-link">
+
+                    Udforsk erhverv
+
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+
                 </a>
 
             </div>
 
-        </div>
+            <!-- Skolefoto -->
+            <div class="målgruppe-kort" id="skolefoto">
 
+                <p class="lille-overskrift">
+                    FOR FORÆLDRE
+                </p>
 
-        <img src="Forside.jpg"
-        alt="Rosenfeldt fotograf"
-        class="forside-billede">
+                <h2>
+                    Skolefoto
+                </h2>
 
-    </section>
+                <p class="kort-beskrivelse">
+                    I fællesskab med skolen finder vi ud af,
+                    hvad I har behov for, og hjælper med alt
+                    fra personalplaner til eventfoto.
+                </p>
 
+                <a href="#skolefoto-intro" class="tekst-link">
 
+                    Udforsk skolefoto
 
-    <!-- Målgruppe kort (ERHVERV OG SKOLEFOTO) -->
-    <section class="målgruppe-oversigt">
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
 
-        <!-- ERHVERV -->
-        <div class="målgruppe-kort" id="erhverv">
-
-            <p class="lille-overskrift">
-                FOR VIRKSOMHEDER
-            </p>
-
-            <h2>
-                Erhverv
-            </h2>
-
-            <p class="kort-beskrivelse">
-                Om det er erhvervsportrætter, film eller
-                reklamefoto - vi løser det for jer.
-            </p>
-
-            <a href="Erhverv.html" class="tekst-link">
-
-                Udforsk erhverv
-
-                <i class="fa-solid fa-arrow-right"></i>
-
-            </a>
-
-        </div>
-
-
-        <!-- Skolefoto -->
-        <div class="målgruppe-kort" id="skolefoto">
-
-            <p class="lille-overskrift">
-                FOR FORÆLDRE
-            </p>
-
-            <h2>
-                Skolefoto
-            </h2>
-
-            <p class="kort-beskrivelse">
-                I fællesskab med skolen finder vi ud af,
-                hvad I har behov for, og hjælper med alt
-                fra personalplaner til eventfoto.
-            </p>
-
-            <a href="#skolefoto-intro" class="tekst-link">
-
-                Udforsk skolefoto
-
-                <i class="fa-solid fa-arrow-right"></i>
-
-            </a>
-
-        </div>
-
-    </section>
-
-
-
-    <!-- Erhvervsfoto og film -->
-    <section class="indholdssektion sektion-erhverv" id="erhverv-sektion">
-
-        <div class="sektion-tekst">
-
-            <p class="lille-overskrift">
-                ERHVERVSFOTO OG FILM - SIDEN 1998
-            </p>
-
-            <h2>
-                Foto og film<br>
-                til din virksomhed.
-            </h2>
-
-            <p class="sektion-beskrivelse">
-                I en verden med mere fokus på det digitale,
-                er det essentielt for jer som virksomhed,
-                at få skabt en stærk digital profil for at
-                vise jer fra jeres bedste side.
-            </p>
-
-            <div class="knap-række">
-
-                <a href="cases.html" class="knap knap-mørk">
-                    Se erhvervscases
-                </a>
-
-                <a href="#kontakt" class="knap knap-kant">
-                    Kontakt os
                 </a>
 
             </div>
 
-        </div>
+        </section>
 
+        <!-- Erhvervsfoto og film -->
+        <section class="indholdssektion sektion-erhverv" id="erhverv-sektion" aria-labelledby="erhverv-sektion-titel">
 
-        <img src="Erhverv.jpg"
-        alt="Erhvervsportræt">
+            <div class="sektion-tekst">
 
-    </section>
+                <p class="lille-overskrift">
+                    ERHVERVSFOTO OG FILM - SIDEN 1998
+                </p>
 
+                <h2 id="erhverv-sektion-titel">
+                    Foto og film<br>
+                    til din virksomhed.
+                </h2>
 
+                <p class="sektion-beskrivelse">
+                    I en verden med mere fokus på det digitale,
+                    er det essentielt for jer som virksomhed,
+                    at få skabt en stærk digital profil for at
+                    vise jer fra jeres bedste side.
+                </p>
 
-    <!-- sektion skolefoto -->
-    <section class="indholdssektion sektion-skole"
-    id="skolefoto-intro">
+                <div class="knap-række">
 
-        <div class="sektion-tekst">
+                    <a href="cases.html" class="knap knap-mørk">
+                        Se erhvervscases
+                    </a>
 
-            <h2>
-                Skolefoto, som i<br>
-                kender det.
-            </h2>
+                    <a href="#kontakt" class="knap knap-kant">
+                        Kontakt os
+                    </a>
 
-            <p class="sektion-beskrivelse">
-                Skolefoto er stadig en vigtig del af Rosenfeldt.
-                Vi bruger den nødvendige tid på den enkelte elev,
-                så vi sikrer os, at portrættet er godt - altså
-                rigtig godt. Vi laver et portræt af eleven,
-                ikke kun en registrering.
-            </p>
-
-            <div class="knap-række">
-
-                <a href="#galleri" class="knap knap-mørk">
-                    Se galleri
-                </a>
-
-                <a href="#skolefoto" class="knap knap-kant">
-                    Gå til skolefoto
-                </a>
+                </div>
 
             </div>
 
-        </div>
+            <img src="Erhverv.jpg"
+            alt="Erhvervsportræt af kvinde på kontor">
 
+        </section>
 
-        <img src="Skole.png"
-        alt="Skoleklasse">
+        <!-- sektion skolefoto -->
+        <section class="indholdssektion sektion-skole"
+        id="skolefoto-intro" aria-labelledby="skolefoto-sektion-titel">
 
-    </section>
+            <div class="sektion-tekst">
 
+                <h2 id="skolefoto-sektion-titel">
+                    Skolefoto, som i<br>
+                    kender det.
+                </h2>
 
+                <p class="sektion-beskrivelse">
+                    Skolefoto er stadig en vigtig del af Rosenfeldt.
+                    Vi bruger den nødvendige tid på den enkelte elev,
+                    så vi sikrer os, at portrættet er godt - altså
+                    rigtig godt. Vi laver et portræt af eleven,
+                    ikke kun en registrering.
+                </p>
+
+                <div class="knap-række">
+
+                    <a href="#galleri" class="knap knap-mørk">
+                        Se galleri
+                    </a>
+
+                    <a href="#skolefoto" class="knap knap-kant">
+                        Gå til skolefoto
+                    </a>
+
+                </div>
+
+            </div>
+
+            <img src="Skole.png"
+            alt="Gruppebillede af skoleklasse">
+
+        </section>
+
+    </main>
 
     <!-- Bund / footer -->
     <footer class="bund-sektion" id="kontakt">
@@ -250,7 +242,6 @@
 
         </div>
 
-
         <div class="bund-kolonne">
 
             <h3>Links</h3>
@@ -265,7 +256,6 @@
 
         </div>
 
-
         <div class="bund-kolonne">
 
             <h3>Åbningstider</h3>
@@ -275,7 +265,6 @@
             <p>Fredag kl. 8.00-15.00</p>
 
         </div>
-
 
         <div class="bund-kolonne">
 
@@ -287,16 +276,20 @@
 
         </div>
 
-
     </footer>
 
-
-
-    <!-- Mobilmenu(JAVASCRIPT) -->
+    <!-- Mobilmenu (JAVASCRIPT) -->
     <script>
 
         const mobilmenuKnap = document.getElementById("mobilmenuKnap");
         const hovedMenu = document.getElementById("hovedMenu");
+
+        function lukMenu() {
+            hovedMenu.classList.remove("active");
+            mobilmenuKnap.setAttribute("aria-expanded", "false");
+            mobilmenuKnap.setAttribute("aria-label", "Åbn menu");
+            mobilmenuKnap.innerHTML = '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+        }
 
         mobilmenuKnap.addEventListener("click", function () {
 
@@ -305,34 +298,32 @@
             const erÅben = hovedMenu.classList.contains("active");
 
             mobilmenuKnap.setAttribute("aria-expanded", erÅben);
+            mobilmenuKnap.setAttribute("aria-label", erÅben ? "Luk menu" : "Åbn menu");
 
             mobilmenuKnap.innerHTML = erÅben
-                ? '<i class="fa-solid fa-xmark"></i>'
-                : '<i class="fa-solid fa-bars"></i>';
+                ? '<i class="fa-solid fa-xmark" aria-hidden="true"></i>'
+                : '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
 
         });
 
-
-        // Luk menuen når man klikker på et link
         const menuLinks = hovedMenu.querySelectorAll("a");
 
         menuLinks.forEach(function (link) {
 
             link.addEventListener("click", function () {
-
-                hovedMenu.classList.remove("active");
-
-                mobilmenuKnap.setAttribute("aria-expanded", "false");
-
-                mobilmenuKnap.innerHTML =
-                    '<i class="fa-solid fa-bars"></i>';
-
+                lukMenu();
             });
 
         });
 
-    </script>
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape" && hovedMenu.classList.contains("active")) {
+                lukMenu();
+                mobilmenuKnap.focus();
+            }
+        });
 
+    </script>
 
 </body>
 </html>
